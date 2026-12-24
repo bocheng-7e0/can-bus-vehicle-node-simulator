@@ -1,0 +1,131 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    // 工程根 = Python-CAN_W5/：src/w5uds 是库，tools 是工具，w5_host 是旧诊断仪，.venv 在这层。
+    // 每个配置都带 PYTHONPATH=src，所以即使没做可编辑安装也能直接 F5。
+
+    // ================= 上位机（w5_host）：日常调试走这两个 =================
+    // cwd 必须是 w5_host/：那边是平铺模块（import isotp / uds / can_config），
+    // 从工程根启动会 ModuleNotFoundError。
+    {
+      "name": "上位机: 演示 GUI（虚拟总线，免硬件）",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/src/w5uds/demo_GUI.py",
+      "cwd": "${workspaceFolder}",
+      "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}/src;${workspaceFolder}/w5_host"
+      },
+      "console": "integratedTerminal",
+      "justMyCode": false
+    },
+    {
+      "name": "上位机: GUI（w5_host/gui_tk.py）",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/w5_host/gui_tk.py",
+      "cwd": "${workspaceFolder}/w5_host",
+      "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}/src;${workspaceFolder}/w5_host;${workspaceFolder}"
+      },
+      "console": "integratedTerminal",
+      // 关掉 justMyCode：可以直接在 isotp.py / uds.py 里下断点、单步进协议栈
+      "justMyCode": false
+    },
+    {
+      // F5 后会弹输入框，填 demo_cli 的参数，例如：read F190 / session 3 / monitor 10
+      "name": "上位机: CLI（demo_cli.py，参数每次输入）",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/w5_host/demo_cli.py",
+      "args": ["${command:pickArgs}"],
+      "cwd": "${workspaceFolder}/w5_host",
+      "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}/src;${workspaceFolder}/w5_host;${workspaceFolder}"
+      },
+      "console": "integratedTerminal",
+      "justMyCode": false
+    },
+    {
+      "name": "Python: pytest（全量，含慢用例）",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pytest",
+      "args": ["tests", "-q"],
+      "cwd": "${workspaceFolder}",
+      "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "env": { "PYTHONPATH": "${workspaceFolder}/src;${workspaceFolder}" },
+      "console": "integratedTerminal",
+      "justMyCode": false,
+      "subProcess": true
+    },
+    {
+      "name": "Python: 协议自测（25 用例）",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/tests/selftest.py",
+      "cwd": "${workspaceFolder}",
+      "env": { "PYTHONPATH": "${workspaceFolder}/src;${workspaceFolder}" },
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "Python: 虚拟 ECU（virtual，单进程）",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "w5uds.ecu",
+      "args": ["--iface", "virtual", "--channel", "vcan0"],
+      "cwd": "${workspaceFolder}",
+      "env": { "PYTHONPATH": "${workspaceFolder}/src;${workspaceFolder}" },
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "Python: 虚拟 ECU（udp_multicast，跨进程）",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "w5uds.ecu",
+      "args": ["--iface", "udp_multicast", "--channel", "239.0.0.1"],
+      "cwd": "${workspaceFolder}",
+      "env": { "PYTHONPATH": "${workspaceFolder}/src;${workspaceFolder}" },
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "Python: 最小诊断仪（读 VIN，udp_multicast）",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "tools.peer_cli",
+      "args": ["--iface", "udp_multicast", "--channel", "239.0.0.1", "read", "0xF190"],
+      "cwd": "${workspaceFolder}",
+      "env": { "PYTHONPATH": "${workspaceFolder}/src;${workspaceFolder}" },
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "Python: 当前文件（如 w5_host/demo_cli.py）",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${file}",
+      "args": ["detect"],
+      "cwd": "${workspaceFolder}",
+      "env": { "PYTHONPATH": "${workspaceFolder}/src;${workspaceFolder}" },
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "Python: pytest（当前文件）",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pytest",
+      "args": ["${file}", "-q"],
+      "cwd": "${workspaceFolder}",
+      "env": { "PYTHONPATH": "${workspaceFolder}/src;${workspaceFolder}" },
+      "console": "integratedTerminal",
+      "justMyCode": false
+    }
+  ]
+}

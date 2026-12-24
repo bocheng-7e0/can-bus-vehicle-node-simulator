@@ -1,0 +1,134 @@
+{
+  "version": "2.0.0",
+  // 本文件所在目录就是工程根（Python-CAN_W5/）：src/w5uds 是库，tools 是工具，.venv 在根。
+  "options": {
+    "cwd": "${workspaceFolder}"
+  },
+  "tasks": [
+    // ================= 测试 / 静态检查 =================
+    {
+      "label": "UDS: 协议自测（25 用例）",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": ["tests/selftest.py"],
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "UDS: pytest（跳过慢用例）",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": ["-m", "pytest", "-m", "not slow"],
+      "problemMatcher": []
+    },
+    {
+      "label": "UDS: pytest 全量",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": ["-m", "pytest"],
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "UDS: ruff 静态检查",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": ["-m", "ruff", "check", "src", "tools", "tests", "conftest.py"],
+      "problemMatcher": []
+    },
+    {
+      "label": "UDS: ruff 自动修复",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": ["-m", "ruff", "check", "--fix", "src", "tools", "tests", "conftest.py"],
+      "problemMatcher": []
+    },
+
+    // ================= 后台：虚拟 ECU =================
+    {
+      "label": "后台: 虚拟 ECU（virtual，仅同进程自测）",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": ["-m", "w5uds.ecu", "--iface", "virtual", "--channel", "vcan0"],
+      "isBackground": true,
+      "problemMatcher": [
+        {
+          "owner": "ecu-sim",
+          "pattern": [{ "regexp": "^(.*)$", "message": 1 }],
+          "background": {
+            "activeOnStart": true,
+            "beginsPattern": "虚拟 ECU 就绪",
+            "endsPattern": "已实现：0x10"
+          }
+        }
+      ]
+    },
+    {
+      "label": "后台: 虚拟 ECU（udp_multicast，可跨进程）",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": [
+        "-m", "w5uds.ecu",
+        "--iface", "udp_multicast", "--channel", "239.0.0.1",
+        "--log-level", "INFO"
+      ],
+      "isBackground": true,
+      "problemMatcher": [
+        {
+          "owner": "ecu-sim",
+          "pattern": [{ "regexp": "^(.*)$", "message": 1 }],
+          "background": {
+            "activeOnStart": true,
+            "beginsPattern": "虚拟 ECU 就绪",
+            "endsPattern": "已实现：0x10"
+          }
+        }
+      ]
+    },
+
+    // ================= 诊断仪侧：复用 w5_host =================
+    {
+      "label": "客户端: 探测通道（demo_cli detect）",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": ["${workspaceFolder}/w5_host/demo_cli.py", "detect"],
+      "problemMatcher": []
+    },
+    {
+      "label": "客户端: 连虚拟 ECU 读 VIN（udp_multicast）",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": [
+        "-m", "tools.peer_cli",
+        "--iface", "udp_multicast", "--channel", "239.0.0.1",
+        "read", "0xF190"
+      ],
+      "dependsOn": ["后台: 虚拟 ECU（udp_multicast，可跨进程）"],
+      "problemMatcher": []
+    },
+    {
+      "label": "客户端: 切扩展会话（udp_multicast）",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": [
+        "-m", "tools.peer_cli",
+        "--iface", "udp_multicast", "--channel", "239.0.0.1",
+        "session", "3"
+      ],
+      "dependsOn": ["后台: 虚拟 ECU（udp_multicast，可跨进程）"],
+      "problemMatcher": []
+    },
+
+    // ================= 一键：提交前跑全套 =================
+    {
+      "label": "一键: 全部验证（ruff + 自测 + pytest）",
+      "dependsOrder": "sequence",
+      "dependsOn": [
+        "UDS: ruff 静态检查",
+        "UDS: 协议自测（25 用例）",
+        "UDS: pytest 全量"
+      ],
+      "problemMatcher": []
+    }
+  ]
+}

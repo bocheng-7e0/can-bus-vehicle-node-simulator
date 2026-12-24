@@ -1,0 +1,43 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    
+    {
+      "name": "STM32Cube: Launch ST-Link GDB Server",
+      "type": "stlinkgdbtarget",
+      "request": "launch",
+      "origin": "snippet",
+      "cwd": "${workspaceFolder}",
+      "deviceName": "STM32F103C8T6",
+      "deviceCore": "Cortex-M3",
+      "runEntry": "main",
+      "serverInterface": "SWD",
+      "serverInterfaceFrequency": "Auto",
+      "preBuild": "${command:st-stm32-ide-debug-launch.build}",
+      "imagesAndSymbols": [
+        {
+          "imageFileName": "${workspaceFolder}/build/Debug/Bootloader.elf",
+          "symbolFileName": "${workspaceFolder}/build/Debug/Bootloader.elf"
+        }
+      ],
+      "liveWatch": {
+        "enabled": true,
+        "samplesPerSecond": "4"
+      },
+      "quickReset": ["monitor reset", "tbreak main", "continue"]
+    },
+    {
+      "name": "STM32Cube: Attach ST-Link GDB Server",
+      "type": "stlinkgdbtarget",
+      "request": "attach",
+      "cwd": "${workspaceFolder}",
+      "deviceName": "STM32F103C8T6",
+      "deviceCore": "Cortex-M3",
+      "imagesAndSymbols": [
+        {
+          "symbolFileName": "${workspaceFolder}/build/Debug/Bootloader.elf"
+        }
+      ]
+    }
+  ]
+}

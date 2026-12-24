@@ -1,0 +1,158 @@
+VERSION "1.0"
+
+NS_ :
+	NS_DESC_
+	CM_
+	BA_DEF_
+	BA_
+	VAL_
+	CAT_DEF_
+	CAT_
+	FILTER
+	BA_DEF_DEF_
+	EV_DATA_
+	ENVVAR_DATA_
+	SGTYPE_
+	SGTYPE_VAL_
+	BA_DEF_SGTYPE_
+	BA_SGTYPE_
+	SIG_TYPE_REF_
+	VAL_TABLE_
+	SIG_GROUP_
+	SIG_VALTYPE_
+	SIGTYPE_VALTYPE_
+	BO_TX_BU_
+	BA_DEF_REL_
+	BA_REL_
+	BA_DEF_DEF_REL_
+	BU_SG_REL_
+	BU_EV_REL_
+	BU_BO_REL_
+	SG_MUL_VAL_
+
+BS_:
+
+BU_: Tester ECU
+
+BO_ 2016 UDS_Req: 8 Tester
+ SG_ PciType M : 7|4@0+ (1,0) [0|3] "" ECU
+ SG_ Req_SF_DL m0 : 3|4@0+ (1,0) [1|7] "" ECU
+ SG_ Req_SF_D1 m0 : 15|8@0+ (1,0) [0|255] "" ECU
+ SG_ Req_SF_D2 m0 : 23|8@0+ (1,0) [0|255] "" ECU
+ SG_ Req_SF_D3 m0 : 31|8@0+ (1,0) [0|255] "" ECU
+ SG_ Req_SF_D4 m0 : 39|8@0+ (1,0) [0|255] "" ECU
+ SG_ Req_SF_D5 m0 : 47|8@0+ (1,0) [0|255] "" ECU
+ SG_ Req_SF_D6 m0 : 55|8@0+ (1,0) [0|255] "" ECU
+ SG_ Req_SF_D7 m0 : 63|8@0+ (1,0) [0|255] "" ECU
+ SG_ Req_FF_DL_H m1 : 3|4@0+ (1,0) [0|15] "" ECU
+ SG_ Req_FF_DL_L m1 : 15|8@0+ (1,0) [0|255] "" ECU
+ SG_ Req_FF_D1 m1 : 23|8@0+ (1,0) [0|255] "" ECU
+ SG_ Req_FF_D2 m1 : 31|8@0+ (1,0) [0|255] "" ECU
+ SG_ Req_FF_D3 m1 : 39|8@0+ (1,0) [0|255] "" ECU
+ SG_ Req_FF_D4 m1 : 47|8@0+ (1,0) [0|255] "" ECU
+ SG_ Req_FF_D5 m1 : 55|8@0+ (1,0) [0|255] "" ECU
+ SG_ Req_FF_D6 m1 : 63|8@0+ (1,0) [0|255] "" ECU
+ SG_ Req_CF_SN m2 : 3|4@0+ (1,0) [0|15] "" ECU
+ SG_ Req_CF_D1 m2 : 15|8@0+ (1,0) [0|255] "" ECU
+ SG_ Req_CF_D2 m2 : 23|8@0+ (1,0) [0|255] "" ECU
+ SG_ Req_CF_D3 m2 : 31|8@0+ (1,0) [0|255] "" ECU
+ SG_ Req_CF_D4 m2 : 39|8@0+ (1,0) [0|255] "" ECU
+ SG_ Req_CF_D5 m2 : 47|8@0+ (1,0) [0|255] "" ECU
+ SG_ Req_CF_D6 m2 : 55|8@0+ (1,0) [0|255] "" ECU
+ SG_ Req_CF_D7 m2 : 63|8@0+ (1,0) [0|255] "" ECU
+ SG_ Req_FC_FS m3 : 3|4@0+ (1,0) [0|2] "" ECU
+ SG_ Req_FC_BS m3 : 15|8@0+ (1,0) [0|255] "" ECU
+ SG_ Req_FC_STmin m3 : 23|8@0+ (1,0) [0|255] "" ECU
+
+BO_ 2024 UDS_Resp: 8 ECU
+ SG_ PciType M : 7|4@0+ (1,0) [0|3] "" Tester
+ SG_ Resp_SF_DL m0 : 3|4@0+ (1,0) [1|7] "" Tester
+ SG_ Resp_SF_D1 m0 : 15|8@0+ (1,0) [0|255] "" Tester
+ SG_ Resp_SF_D2 m0 : 23|8@0+ (1,0) [0|255] "" Tester
+ SG_ Resp_SF_D3 m0 : 31|8@0+ (1,0) [0|255] "" Tester
+ SG_ Resp_SF_D4 m0 : 39|8@0+ (1,0) [0|255] "" Tester
+ SG_ Resp_SF_D5 m0 : 47|8@0+ (1,0) [0|255] "" Tester
+ SG_ Resp_SF_D6 m0 : 55|8@0+ (1,0) [0|255] "" Tester
+ SG_ Resp_SF_D7 m0 : 63|8@0+ (1,0) [0|255] "" Tester
+ SG_ Resp_FF_DL_H m1 : 3|4@0+ (1,0) [0|15] "" Tester
+ SG_ Resp_FF_DL_L m1 : 15|8@0+ (1,0) [0|255] "" Tester
+ SG_ Resp_FF_D1 m1 : 23|8@0+ (1,0) [0|255] "" Tester
+ SG_ Resp_FF_D2 m1 : 31|8@0+ (1,0) [0|255] "" Tester
+ SG_ Resp_FF_D3 m1 : 39|8@0+ (1,0) [0|255] "" Tester
+ SG_ Resp_FF_D4 m1 : 47|8@0+ (1,0) [0|255] "" Tester
+ SG_ Resp_FF_D5 m1 : 55|8@0+ (1,0) [0|255] "" Tester
+ SG_ Resp_FF_D6 m1 : 63|8@0+ (1,0) [0|255] "" Tester
+ SG_ Resp_CF_SN m2 : 3|4@0+ (1,0) [0|15] "" Tester
+ SG_ Resp_CF_D1 m2 : 15|8@0+ (1,0) [0|255] "" Tester
+ SG_ Resp_CF_D2 m2 : 23|8@0+ (1,0) [0|255] "" Tester
+ SG_ Resp_CF_D3 m2 : 31|8@0+ (1,0) [0|255] "" Tester
+ SG_ Resp_CF_D4 m2 : 39|8@0+ (1,0) [0|255] "" Tester
+ SG_ Resp_CF_D5 m2 : 47|8@0+ (1,0) [0|255] "" Tester
+ SG_ Resp_CF_D6 m2 : 55|8@0+ (1,0) [0|255] "" Tester
+ SG_ Resp_CF_D7 m2 : 63|8@0+ (1,0) [0|255] "" Tester
+ SG_ Resp_FC_FS m3 : 3|4@0+ (1,0) [0|2] "" Tester
+ SG_ Resp_FC_BS m3 : 15|8@0+ (1,0) [0|255] "" Tester
+ SG_ Resp_FC_STmin m3 : 23|8@0+ (1,0) [0|255] "" Tester
+
+BO_ 2015 UDS_FuncReq: 8 Tester
+ SG_ PciType M : 7|4@0+ (1,0) [0|3] "" ECU
+ SG_ Func_SF_DL m0 : 3|4@0+ (1,0) [1|7] "" ECU
+ SG_ Func_SF_D1 m0 : 15|8@0+ (1,0) [0|255] "" ECU
+ SG_ Func_SF_D2 m0 : 23|8@0+ (1,0) [0|255] "" ECU
+ SG_ Func_SF_D3 m0 : 31|8@0+ (1,0) [0|255] "" ECU
+ SG_ Func_SF_D4 m0 : 39|8@0+ (1,0) [0|255] "" ECU
+ SG_ Func_SF_D5 m0 : 47|8@0+ (1,0) [0|255] "" ECU
+ SG_ Func_SF_D6 m0 : 55|8@0+ (1,0) [0|255] "" ECU
+ SG_ Func_SF_D7 m0 : 63|8@0+ (1,0) [0|255] "" ECU
+
+
+BA_DEF_ "BusType" STRING ;
+BA_DEF_ BO_ "VFrameFormat" ENUM "StandardCAN","ExtendedCAN","reserved","J1939PG";
+BA_DEF_ BO_ "GenMsgCycleTime" INT 0 65535;
+BA_DEF_DEF_ "BusType" "CAN";
+BA_DEF_DEF_ "VFrameFormat" "StandardCAN";
+BA_DEF_DEF_ "GenMsgCycleTime" 0;
+BA_ "BusType" "CAN";
+BA_ "VFrameFormat" BO_ 2016 0;
+BA_ "VFrameFormat" BO_ 2024 0;
+BA_ "VFrameFormat" BO_ 2015 0;
+BA_ "GenMsgCycleTime" BO_ 2016 0;
+BA_ "GenMsgCycleTime" BO_ 2024 0;
+BA_ "GenMsgCycleTime" BO_ 2015 0;
+
+VAL_ 2016 PciType 0 "SingleFrame" 1 "FirstFrame" 2 "ConsecutiveFrame" 3 "FlowControl" ;
+VAL_ 2024 PciType 0 "SingleFrame" 1 "FirstFrame" 2 "ConsecutiveFrame" 3 "FlowControl" ;
+VAL_ 2015 PciType 0 "SingleFrame" 1 "FirstFrame" 2 "ConsecutiveFrame" 3 "FlowControl" ;
+VAL_ 2016 Req_FC_FS 0 "ContinueToSend" 1 "Wait" 2 "Overflow" ;
+VAL_ 2024 Resp_FC_FS 0 "ContinueToSend" 1 "Wait" 2 "Overflow" ;
+
+CM_ "Python-CAN_W5 / ECU CAN_W1 : UDS (ISO 14229) on ISO-TP (ISO 15765-2), classical CAN 2.0A, 500 kbit/s.";
+CM_ BU_ Tester "Diagnostic tester (PC running python-can / CANoe).";
+CM_ BU_ ECU "CAN_W1 ECU, UDS server on STM32F103.";
+
+CM_ BO_ 2016 "Physical request 0x7E0: tester -> ECU. ISO-TP SF/FF/CF/FC.";
+CM_ BO_ 2024 "Physical response 0x7E8: ECU -> tester. ISO-TP SF/FF/CF/FC. Also used for functional-request responses.";
+CM_ BO_ 2015 "Functional request 0x7DF: tester -> all ECUs. SF only, no response.";
+
+CM_ SG_ 2016 PciType "Protocol control information type: 0=SF 1=FF 2=CF 3=FC.";
+CM_ SG_ 2016 Req_SF_DL "Single frame payload length (1..7).";
+CM_ SG_ 2016 Req_FF_DL_H "First frame total length, high nibble: total = H*256 + L.";
+CM_ SG_ 2016 Req_FF_DL_L "First frame total length, low byte (1..4095).";
+CM_ SG_ 2016 Req_CF_SN "Consecutive frame sequence number (1..15, wraps to 0).";
+CM_ SG_ 2016 Req_FC_FS "Flow status: 0=CTS 1=WAIT 2=OVFLW.";
+CM_ SG_ 2016 Req_FC_BS "Block size (0 = send all remaining CFs).";
+CM_ SG_ 2016 Req_FC_STmin "Separation time min: 0x00..0x7F ms; 0xF1..0xF9 = 100..900 us.";
+
+CM_ SG_ 2024 PciType "Protocol control information type: 0=SF 1=FF 2=CF 3=FC.";
+CM_ SG_ 2024 Resp_SF_DL "Single frame payload length (1..7).";
+CM_ SG_ 2024 Resp_FF_DL_H "First frame total length, high nibble: total = H*256 + L.";
+CM_ SG_ 2024 Resp_FF_DL_L "First frame total length, low byte (1..4095).";
+CM_ SG_ 2024 Resp_CF_SN "Consecutive frame sequence number (1..15, wraps to 0).";
+CM_ SG_ 2024 Resp_FC_FS "Flow status: 0=CTS 1=WAIT 2=OVFLW.";
+CM_ SG_ 2024 Resp_FC_BS "Block size (0 = send all remaining CFs).";
+CM_ SG_ 2024 Resp_FC_STmin "Separation time min: 0x00..0x7F ms; 0xF1..0xF9 = 100..900 us.";
+
+CM_ SG_ 2015 Func_SF_DL "Functional requests are single frame only (payload 1..7).";
+
+CM_ "Unused bytes are padded with 0xCC by the ECU and by w5_host/isotp.py. Use SF_DL / FF_DL to know the real payload length.";
+CM_ "UDS layer (SID, sub-function, DID, NRC) is NOT modelled here: one DBC frame cannot carry a variable service layout.";

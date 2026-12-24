@@ -1,0 +1,12 @@
+{
+  "recommendations": [
+    // Python
+    "ms-python.python",
+    "ms-python.vscode-pylance",
+    "ms-python.debugpy",
+    "charliermarsh.ruff",
+    "editorconfig.editorconfig"
+  ]
+  // C 固件工程不在此工作区内，需要时在它自己的目录里单独安装：
+  //   ms-vscode.cmake-tools / llvm-vs-code-extensions.vscode-clangd / marus25.cortex-debug
+}

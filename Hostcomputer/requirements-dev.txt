@@ -1,0 +1,5 @@
+# 开发/测试依赖（运行期只需要 python-can，见 pyproject.toml）
+pytest>=8
+ruff>=0.6
+# python-can 的 udp_multicast 后端（无硬件时唯一的跨进程总线）
+msgpack>=1.0

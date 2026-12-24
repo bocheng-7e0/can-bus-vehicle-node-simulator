@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "w5uds"
+version = "1.0.0"
+description = "python-can 实现的 UDS 协议栈（ISO-TP 服务端 + UDS 服务端 + DID 表），对应 STM32 固件 W5"
+readme = "PORTING.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+dependencies = ["python-can>=4.6"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+# udp_multicast 是 Windows 上没有硬件时唯一能跨进程联调的后端，依赖 msgpack
+sim = ["msgpack>=1.0"]
+
+[project.scripts]
+# 虚拟 ECU 命令行入口；对端工具用 `python -m tools.peer_cli` 起
+w5-ecu = "w5uds.ecu:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+testpaths = ["tests"]
+# src 布局：即使没执行 pip install -e .，pytest 也能直接 import w5uds
+pythonpath = ["src", "."]
+addopts = "-q --strict-markers"
+markers = [
+    "slow: 5 秒级用例（S3 超时，用 -m 'not slow' 跳过）",
+]
+
+[tool.ruff]
+line-length = 110
+target-version = "py39"
+src = ["src", "tools", "tests", "conftest.py"]
+exclude = ["__pycache__", ".pytest_cache", ".ruff_cache", "w5_host"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B"]
+ignore = ["E501"]

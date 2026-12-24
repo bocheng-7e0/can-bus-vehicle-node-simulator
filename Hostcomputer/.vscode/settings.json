@@ -1,0 +1,70 @@
+{
+  // ---------------------------------------------------------------------
+  // 本目录（Python-CAN_W5）就是工程根：打开它即可，不要打开上一级。
+  // src/w5uds/ 是协议栈库，tools/ 是对端工具，w5_host/ 是旧诊断仪，.venv/ 是解释器。
+  // ---------------------------------------------------------------------
+
+  // ---- Python ----
+  "python.defaultInterpreterPath": "${workspaceFolder}/.venv/Scripts/python.exe",
+  "python.terminal.activateEnvironment": true,
+  "python.analysis.extraPaths": [
+    "${workspaceFolder}/src",
+    "${workspaceFolder}",
+    "${workspaceFolder}/w5_host"
+  ],
+  "python.analysis.typeCheckingMode": "basic",
+
+  // ---- 测试（pytest 侧边栏）----
+  "python.testing.pytestEnabled": true,
+  "python.testing.unittestEnabled": false,
+  "python.testing.cwd": "${workspaceFolder}",
+  "python.testing.pytestArgs": ["tests"],
+
+  // ---- 格式化 / Lint：ruff 一条龙 ----
+  "[python]": {
+    "editor.defaultFormatter": "charliermarsh.ruff",
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+      "source.organizeImports.ruff": "explicit",
+      "source.fixAll.ruff": "explicit"
+    },
+    "editor.rulers": [110]
+  },
+  "ruff.nativeServer": "on",
+  "editor.formatOnSave": false,
+
+  // ---- 第 110 列标尺改成暗灰，不再扎眼 ----
+  "workbench.colorCustomizations": {
+    "editorRuler.foreground": "#3a3f4b"
+  },
+
+  // ---- 本工作区没有 C 工程（固件已移出）：让 C/C++、CMake 扩展别抢活 ----
+  "cmake.configureOnOpen": false,
+  "cmake.automaticReconfigure": false,
+  "C_Cpp.intelliSenseEngine": "disabled",
+  "C_Cpp.autocomplete": "disabled",
+  "C_Cpp.errorSquiggles": "disabled",
+
+  // ---- 文件规范 ----
+  "files.encoding": "utf8",
+  "files.eol": "\n",
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+  "terminal.integrated.env.windows": {
+    "PYTHONIOENCODING": "utf-8"
+  },
+
+  // ---- 别让 .venv / 缓存拖慢搜索和文件监听 ----
+  "search.exclude": {
+    "**/.venv": true,
+    "**/__pycache__": true,
+    "**/.pytest_cache": true,
+    "**/.ruff_cache": true
+  },
+  "files.watcherExclude": {
+    "**/.venv/**": true,
+    "**/__pycache__/**": true,
+    "**/.pytest_cache/**": true,
+    "**/.ruff_cache/**": true
+  }
+}
