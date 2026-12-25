@@ -51,6 +51,7 @@ import threading
 import time
 import tkinter as tk
 from tkinter import filedialog, messagebox, scrolledtext, ttk
+from typing import Any
 
 import can
 
@@ -417,11 +418,11 @@ class App(tk.Tk):
         self.configure(bg=BG_APP)
 
         # ---- 总线与后台线程 ----
-        self.bus = None              # python-can Bus；断开后置 None
-        self.tp = None               # isotp.IsoTp
-        self.client = None           # uds.UdsClient
+        self.bus: can.BusABC | None = None              # python-can Bus；断开后置 None
+        self.tp: isotp.IsoTp | None = None               # isotp.IsoTp
+        self.client: uds.UdsClient | None = None         # uds.UdsClient
         self.running = False         # False → 后台线程 while 循环退出
-        self.dbc = None              # cantools 数据库（None = 不解析）
+        self.dbc: Any = None         # cantools 的 CAN 数据库（可选依赖；None = 不解析）
         self._settings = None        # 设置弹窗单例
 
         # 只读普通变量：后台线程读，主线程写（线程里绝对不能去读 Tk 变量）
@@ -449,7 +450,7 @@ class App(tk.Tk):
             ("sec", "安全：未解锁"),
             ("dl", "下载：—"),
         )}
-        self._state_labels: dict[str, ttk.Label] = {}
+        self._state_labels: dict[str, tk.Label] = {}
         self.status = tk.StringVar(value="就绪")        # 右下角短提示
         self._progress_text = tk.StringVar(value="")
         self.conn_text = tk.StringVar(value="● 未连接")
@@ -481,6 +482,7 @@ class App(tk.Tk):
         self._dl_file = b""          # 选中的 bin 内容
         self._dl_name = ""
         self._dl_off = 0             # 手动「下一块」的偏移
+        self.dl_data = tk.StringVar(value="")  # send_36 手动分块用的十六进制文本（不在 v3 界面显示）
         self.dl_addr = tk.StringVar(value="08005000")
         self.dl_size = tk.StringVar(value="00001000")
         self.dl_chunk = tk.StringVar(value="7E")        # 每块数据字节（≤126）
@@ -902,12 +904,17 @@ class App(tk.Tk):
             self.dbc_state.set("没装 cantools，无法解码（pip install cantools）")
             return False
         try:
-            self.dbc = cantools.database.load_file(path)
+            loaded = cantools.database.load_file(path)
         except Exception as exc:
             self.dbc = None
             self.dbc_state.set(f"加载失败：{exc}")
             return False
-        self.dbc_state.set(f"已加载 {len(self.dbc.messages)} 条报文")
+        if not isinstance(loaded, cantools.database.can.Database):
+            self.dbc = None
+            self.dbc_state.set("不支持的数据库类型：请选择 CAN DBC 文件")
+            return False
+        self.dbc = loaded
+        self.dbc_state.set(f"已加载 {len(loaded.messages)} 条报文")
         return True
 
     def browse_dbc(self):
@@ -1167,8 +1174,8 @@ class App(tk.Tk):
     def send_36(self):
         """单步：36 <BSC> <data>，数据从手填框取（≤126 字节）。
 
-        注意：v3 界面没有绑定这个入口（侧栏只放「开始下载」），
-        self.dl_data 也只在旧布局里存在，这里保留给手动分块调试用。
+        注意：v3 界面没有绑定这个入口（侧栏只放「开始下载」），dl_data 也不显示在界面上；
+        这里保留给手动分块调试用（调试时可先 self.dl_data.set(...)）。
         """
         if not self._dl_ready():
             return
@@ -1294,6 +1301,8 @@ class App(tk.Tk):
         - generation 对不上（断开/重连过）就立刻退出，避免旧线程操作新总线。
         """
         bus, client = self.bus, self.client      # 线程启动时就固定住，避免断开瞬间用到 None
+        if bus is None or client is None:
+            return
         while self.running and generation == self._generation:
             # 0x100 停发 1.5 s = 板子复位/停在 boot：只把版本号灰掉，绝不发请求，
             # 否则 boot 的 8 s 窗口内一请求就把板子钉住，APP 再也起不来（boot.c:80）
